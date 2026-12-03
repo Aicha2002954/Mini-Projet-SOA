@@ -1,5 +1,5 @@
-package ma.fpl.etudiantservice.service;
 
+package ma.fpl.etudiantservice.service;
 
 import ma.fpl.etudiantservice.clients.FiliereClient;
 import ma.fpl.etudiantservice.dto.FiliereDto;
@@ -21,10 +21,10 @@ public class EtudiantService {
     private final EtudiantMapper etudiantMapper;
     private final FiliereClient filiereClient;
 
-    public EtudiantService(EtudiantRepository etudiantRepository,
-                           EtudiantMapper etudiantMapper,
-                           FiliereClient filiereClient
-                           ) {
+    public EtudiantService(
+            EtudiantRepository etudiantRepository,
+            EtudiantMapper etudiantMapper,
+            FiliereClient filiereClient) {
 
         this.etudiantRepository = etudiantRepository;
         this.etudiantMapper = etudiantMapper;
@@ -32,17 +32,23 @@ public class EtudiantService {
     }
 
     private Etudiant trouverEtudiant(Long id) {
-
         return etudiantRepository.findById(id)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
-                                "Etudnat introuvable : " + id
+                                "Etudiant introuvable : " + id
                         )
                 );
     }
 
     public ResponseEtudiantDto ajouter(RequestEtudiantDto dto) {
+
+        if (etudiantRepository.existsByCne(dto.cne())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Un étudiant avec ce CNE existe déjà"
+            );
+        }
 
         FiliereDto filiereDto = filiereClient.getFiliere(dto.filiereId());
 
@@ -56,25 +62,35 @@ public class EtudiantService {
 
         Etudiant etudiant = trouverEtudiant(id);
 
+        if (etudiantRepository.existsByCneAndIdNot(dto.cne(), id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Un autre étudiant utilise déjà ce CNE"
+            );
+        }
+
+        FiliereDto filiereDto = filiereClient.getFiliere(dto.filiereId());
+
         etudiantMapper.updateEntity(etudiant, dto);
 
         Etudiant etudiantModifiee = etudiantRepository.save(etudiant);
-
-        FiliereDto filiereDto = filiereClient.getFiliere(dto.filiereId());
 
         return etudiantMapper.toDto(etudiantModifiee, filiereDto);
     }
 
     public void supprimer(Long id) {
-
-        Etudiant e = trouverEtudiant(id);
-        etudiantRepository.delete(e);
+        Etudiant etudiant = trouverEtudiant(id);
+        etudiantRepository.delete(etudiant);
     }
 
     public ResponseEtudiantDto afficherParId(Long id) {
 
         Etudiant etudiant = trouverEtudiant(id);
-        return etudiantMapper.toDto(etudiant, filiereClient.getFiliere(etudiant.getFiliereId()));
+
+        FiliereDto filiereDto =
+                filiereClient.getFiliere(etudiant.getFiliereId());
+
+        return etudiantMapper.toDto(etudiant, filiereDto);
     }
 
     public List<ResponseEtudiantDto> afficherTous() {
@@ -82,13 +98,11 @@ public class EtudiantService {
         return etudiantRepository.findAll()
                 .stream()
                 .map(etudiant -> {
-                    return new ResponseEtudiantDto(
-                            etudiant.getId(),
-                            etudiant.getNom(),
-                            etudiant.getPrenom(),
-                            etudiant.getCne(),
-                            filiereClient.getFiliere(etudiant.getFiliereId())
-                    );
+
+                    FiliereDto filiereDto =
+                            filiereClient.getFiliere(etudiant.getFiliereId());
+
+                    return etudiantMapper.toDto(etudiant, filiereDto);
                 })
                 .toList();
     }

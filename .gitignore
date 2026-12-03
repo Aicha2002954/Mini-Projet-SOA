@@ -1,0 +1,22 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven
+**/target/
+**/build/
+
+# Secrets and private keys
+privateKey.pem
+**/privateKey.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

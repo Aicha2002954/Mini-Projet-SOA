@@ -1,3 +1,4 @@
+
 package ma.fpl.filiereservice.entities;
 
 import jakarta.persistence.*;
@@ -11,6 +12,15 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(
+        name = "filiere",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_filiere_code",
+                        columnNames = "code"
+                )
+        }
+)
 public class Filiere {
 
     @Id

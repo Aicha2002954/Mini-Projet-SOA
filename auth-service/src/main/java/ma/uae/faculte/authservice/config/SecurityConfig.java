@@ -68,16 +68,24 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/api/auth/login",
                                 "/api/auth/refresh",
-                                "/.well-known/jwks.json"
+                                "/.well-known/jwks.json",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**",
+                                "/v3/api-docs",
+                                "/error"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
-                .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}));
 
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}));
+        System.out.println(">>> AUTH SERVICE SECURITY CONFIG LOADED <<<");
         return http.build();
+
     }
 }

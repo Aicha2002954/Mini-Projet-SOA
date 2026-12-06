@@ -1,13 +1,14 @@
 
 package ma.fpl.etudiantservice.service;
 
-import ma.fpl.etudiantservice.clients.FiliereClient;
 import ma.fpl.etudiantservice.dto.FiliereDto;
 import ma.fpl.etudiantservice.dto.RequestEtudiantDto;
 import ma.fpl.etudiantservice.dto.ResponseEtudiantDto;
 import ma.fpl.etudiantservice.entities.Etudiant;
+import ma.fpl.etudiantservice.entities.FiliereSnapshot;
 import ma.fpl.etudiantservice.mapper.EtudiantMapper;
 import ma.fpl.etudiantservice.repository.EtudiantRepository;
+import ma.fpl.etudiantservice.repository.FiliereSnapshotRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,16 +20,16 @@ public class EtudiantService {
 
     private final EtudiantRepository etudiantRepository;
     private final EtudiantMapper etudiantMapper;
-    private final FiliereClient filiereClient;
+    private final FiliereSnapshotRepository filiereSnapshotRepository;
 
     public EtudiantService(
             EtudiantRepository etudiantRepository,
             EtudiantMapper etudiantMapper,
-            FiliereClient filiereClient) {
+            FiliereSnapshotRepository filiereSnapshotRepository) {
 
         this.etudiantRepository = etudiantRepository;
         this.etudiantMapper = etudiantMapper;
-        this.filiereClient = filiereClient;
+        this.filiereSnapshotRepository = filiereSnapshotRepository;
     }
 
     private Etudiant trouverEtudiant(Long id) {
@@ -41,6 +42,34 @@ public class EtudiantService {
                 );
     }
 
+    private FiliereSnapshot trouverFiliereActive(Long id) {
+
+        FiliereSnapshot filiere = filiereSnapshotRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Filiere introuvable : " + id
+                        )
+                );
+
+        if (!filiere.isActive()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cette filiere est inactive"
+            );
+        }
+
+        return filiere;
+    }
+
+    private FiliereDto toFiliereDto(FiliereSnapshot filiere) {
+        return new FiliereDto(
+                filiere.getId(),
+                filiere.getCode(),
+                filiere.getLibelle()
+        );
+    }
+
     public ResponseEtudiantDto ajouter(RequestEtudiantDto dto) {
 
         if (etudiantRepository.existsByCne(dto.cne())) {
@@ -50,12 +79,17 @@ public class EtudiantService {
             );
         }
 
-        FiliereDto filiereDto = filiereClient.getFiliere(dto.filiereId());
+        FiliereSnapshot filiere =
+                trouverFiliereActive(dto.filiereId());
 
         Etudiant etudiant = etudiantMapper.toEntity(dto);
-        Etudiant etudiantEnregistree = etudiantRepository.save(etudiant);
 
-        return etudiantMapper.toDto(etudiantEnregistree, filiereDto);
+        Etudiant enregistre = etudiantRepository.save(etudiant);
+
+        return etudiantMapper.toDto(
+                enregistre,
+                toFiliereDto(filiere)
+        );
     }
 
     public ResponseEtudiantDto modifier(Long id, RequestEtudiantDto dto) {
@@ -69,13 +103,17 @@ public class EtudiantService {
             );
         }
 
-        FiliereDto filiereDto = filiereClient.getFiliere(dto.filiereId());
+        FiliereSnapshot filiere =
+                trouverFiliereActive(dto.filiereId());
 
         etudiantMapper.updateEntity(etudiant, dto);
 
-        Etudiant etudiantModifiee = etudiantRepository.save(etudiant);
+        Etudiant modifie = etudiantRepository.save(etudiant);
 
-        return etudiantMapper.toDto(etudiantModifiee, filiereDto);
+        return etudiantMapper.toDto(
+                modifie,
+                toFiliereDto(filiere)
+        );
     }
 
     public void supprimer(Long id) {
@@ -87,10 +125,19 @@ public class EtudiantService {
 
         Etudiant etudiant = trouverEtudiant(id);
 
-        FiliereDto filiereDto =
-                filiereClient.getFiliere(etudiant.getFiliereId());
+        FiliereSnapshot filiere =
+                filiereSnapshotRepository.findById(etudiant.getFiliereId())
+                        .orElseThrow(() ->
+                                new ResponseStatusException(
+                                        HttpStatus.NOT_FOUND,
+                                        "Filiere introuvable"
+                                )
+                        );
 
-        return etudiantMapper.toDto(etudiant, filiereDto);
+        return etudiantMapper.toDto(
+                etudiant,
+                toFiliereDto(filiere)
+        );
     }
 
     public List<ResponseEtudiantDto> afficherTous() {
@@ -99,10 +146,20 @@ public class EtudiantService {
                 .stream()
                 .map(etudiant -> {
 
-                    FiliereDto filiereDto =
-                            filiereClient.getFiliere(etudiant.getFiliereId());
+                    FiliereSnapshot filiere =
+                            filiereSnapshotRepository.findById(
+                                    etudiant.getFiliereId()
+                            ).orElseThrow(() ->
+                                    new ResponseStatusException(
+                                            HttpStatus.NOT_FOUND,
+                                            "Filiere introuvable"
+                                    )
+                            );
 
-                    return etudiantMapper.toDto(etudiant, filiereDto);
+                    return etudiantMapper.toDto(
+                            etudiant,
+                            toFiliereDto(filiere)
+                    );
                 })
                 .toList();
     }

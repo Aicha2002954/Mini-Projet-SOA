@@ -40,10 +40,20 @@ public class SecurityConfig {
                 JwtValidators.createDefaultWithIssuer(issuer);
 
         OAuth2TokenValidator<Jwt> audienceValidator =
-                new JwtClaimValidator<List<String>>(
+                new JwtClaimValidator<Object>(
                         "aud",
-                        audience -> audience != null &&
-                                audience.contains("faculte-api")
+                        audience -> {
+                            if (audience instanceof String) {
+                                return "faculte-api".equals(audience);
+                            }
+
+                            if (audience instanceof List<?>) {
+                                return ((List<?>) audience)
+                                        .contains("faculte-api");
+                            }
+
+                            return false;
+                        }
                 );
 
         OAuth2TokenValidator<Jwt> typeValidator =
@@ -71,7 +81,7 @@ public class SecurityConfig {
                 new JwtGrantedAuthoritiesConverter();
 
         authoritiesConverter.setAuthoritiesClaimName("roles");
-        authoritiesConverter.setAuthorityPrefix("ROLE_");
+        authoritiesConverter.setAuthorityPrefix("");
 
         JwtAuthenticationConverter converter =
                 new JwtAuthenticationConverter();

@@ -26,7 +26,10 @@ public class FiliereEventPublisher {
         this.json = json;
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(
+            phase = TransactionPhase.AFTER_COMMIT,
+            fallbackExecution = true
+    )
     public void publish(FiliereEvent event) {
         try {
             kafka.send(TOPIC, event.id().toString(),

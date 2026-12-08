@@ -44,7 +44,7 @@ Le projet est composé de trois microservices :
 - Chaque service métier possède sa propre base de données MySQL.
 ## Installation et exécution
 
-# 1. Prérequis
+### 1. Prérequis
 
 - Java JDK 21
 
@@ -56,6 +56,76 @@ Le projet est composé de trois microservices :
 
 - IntelliJ IDEA (recommandé)
 
-# 2. Cloner le projet
+### 2. Cloner le projet
 "git clone https://github.com/Aicha2002954/Mini-Projet-SOA.git
 cd Mini-Projet-SOA"
+### 3. Configurer les bases de données
+
+Créer les deux bases de données dans MySQL :
+
+CREATE DATABASE db_filieres;
+CREATE DATABASE db_etudiants;
+
+Vérifier les paramètres de connexion dans les fichiers application.properties.
+
+Remarque : le service Auth utilise des utilisateurs stockés en mémoire.
+
+### 4. Démarrer Apache Kafka
+
+Démarrer Kafka en mode KRaft, puis vérifier que le topic suivant existe :
+
+faculte.filieres.v1
+
+### 5. Lancer les microservices
+
+Ouvrir un terminal pour chaque service :
+
+#### Auth Service :
+
+"cd auth-service
+mvnw.cmd spring-boot:run"
+
+#### Filière Service :
+
+"cd filiere-service
+mvnw.cmd spring-boot:run"
+
+#### Étudiant Service :
+
+cd etudiant-service
+mvnw.cmd spring-boot:run
+
+Attendre le démarrage complet de chaque service.
+
+### 6. Tester les API
+
+Utiliser Postman pour tester les endpoints :
+
+/Service
+
+URL
+
+Auth Service
+
+http://localhost:9000
+
+Filière Service
+
+http://localhost:8081
+
+Étudiant Service
+
+http://localhost:8082
+
+Commencer par l'authentification, récupérer un Access Token et l'utiliser comme Bearer Token pour accéder aux API protégées.
+## Auteur
+
+Aicha Fraoua
+Master DevOps & Cloud Computing
+Faculté Polydisciplinaire de Larache
+Université Abdelmalek Essaâdi
+Année universitaire : 2026–2027
+
+## Dépôt GitHub
+
+Mini-Projet-SOA

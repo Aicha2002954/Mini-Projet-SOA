@@ -151,6 +151,7 @@ Master DevOps & Cloud Computing
 
 Faculté Polydisciplinaire de Larache
 Université Abdelmalek Essaâdi
+
 Année universitaire : 2026–2027
 
 ## Dépôt GitHub

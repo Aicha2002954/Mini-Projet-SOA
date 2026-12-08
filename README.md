@@ -70,11 +70,37 @@ Vérifier les paramètres de connexion dans les fichiers application.properties.
 
 Remarque : le service Auth utilise des utilisateurs stockés en mémoire.
 
-### 4. Démarrer Apache Kafka
+### Démarrer Apache Kafka (Windows)
 
-Démarrer Kafka en mode KRaft, puis vérifier que le topic suivant existe :
+**1. Accéder au dossier Kafka :**
 
-`faculte.filieres.v1`
+```bash
+cd C:\kafka
+```
+
+**2. Initialiser Kafka (une seule fois) :**
+
+```bash
+.\bin\windows\kafka-storage.bat random-uuid
+```
+
+Copier le Cluster ID obtenu, puis formater le stockage :
+
+```bash
+.\bin\windows\kafka-storage.bat format -t CLUSTER_ID -c .\config\kraft\server.properties
+```
+
+**3. Démarrer le serveur Kafka :**
+
+```bash
+.\bin\windows\kafka-server-start.bat .\config\kraft\server.properties
+```
+
+**4. Créer le topic :**
+
+```bash
+.\bin\windows\kafka-topics.bat --create --topic faculte.filieres.v1 --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+```
 
 ### 5. Lancer les microservices
 
@@ -93,8 +119,8 @@ Ouvrir un terminal pour chaque service :
 ### Étudiant Service :
 
 `cd etudiant-service`
- `mvnw.cmd spring-boot:run1
-`
+ `mvnw.cmd spring-boot:run`
+
 Attendre le démarrage complet de chaque service.
 
 ### 6. Tester les API

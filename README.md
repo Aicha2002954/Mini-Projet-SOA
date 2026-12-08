@@ -63,44 +63,40 @@ cd Mini-Projet-SOA"
 
 Créer les deux bases de données dans MySQL :
 
-### CREATE DATABASE db_filieres;
-### CREATE DATABASE db_etudiants;
+ **CREATE DATABASE db_filieres;**
+**CREATE DATABASE db_etudiants;**
 
 Vérifier les paramètres de connexion dans les fichiers application.properties.
 
 Remarque : le service Auth utilise des utilisateurs stockés en mémoire.
-
-### Démarrer Apache Kafka (Windows)
+### 4. Démarrer Apache Kafka (Windows – KRaft)
 
 **1. Accéder au dossier Kafka :**
 
 ```bash
-cd C:\kafka
+cd /d C:\kafka
 ```
 
-**2. Initialiser Kafka (une seule fois) :**
-
-```bash
-.\bin\windows\kafka-storage.bat random-uuid
-```
-
-Copier le Cluster ID obtenu, puis formater le stockage :
-
-```bash
-.\bin\windows\kafka-storage.bat format -t CLUSTER_ID -c .\config\kraft\server.properties
-```
-
-**3. Démarrer le serveur Kafka :**
+**2. Démarrer le serveur Kafka :**
 
 ```bash
 .\bin\windows\kafka-server-start.bat .\config\kraft\server.properties
 ```
 
-**4. Créer le topic :**
+**3. Vérifier le topic du projet (dans un deuxième terminal) :**
 
 ```bash
-.\bin\windows\kafka-topics.bat --create --topic faculte.filieres.v1 --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+cd /d C:\kafka
+.\bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
 ```
+
+Le topic utilisé par le projet est :
+
+```text
+faculte.filieres.v1
+```
+
+**Remarque :** Garder le terminal Kafka ouvert pendant l'exécution des microservices.
 
 ### 5. Lancer les microservices
 

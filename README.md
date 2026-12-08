@@ -74,7 +74,7 @@ Remarque : le service Auth utilise des utilisateurs stockés en mémoire.
 
 Démarrer Kafka en mode KRaft, puis vérifier que le topic suivant existe :
 
-faculte.filieres.v1
+`faculte.filieres.v1`
 
 ### 5. Lancer les microservices
 
@@ -82,19 +82,19 @@ Ouvrir un terminal pour chaque service :
 
 ###  Auth Service :
 
- `cd auth-service
- mvnw.cmd spring-boot:run`
+ `cd auth-service`
+ `mvnw.cmd spring-boot:run`
 
 ### Filière Service :
 
-cd filiere-service
-mvnw.cmd spring-boot:run
+`cd filiere-service`
+`mvnw.cmd spring-boot:run`
 
 ### Étudiant Service :
 
-cd etudiant-service
- mvnw.cmd spring-boot:run '''
-
+`cd etudiant-service`
+ `mvnw.cmd spring-boot:run1
+`
 Attendre le démarrage complet de chaque service.
 
 ### 6. Tester les API

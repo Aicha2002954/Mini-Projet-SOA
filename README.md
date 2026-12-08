@@ -58,7 +58,9 @@ Le projet est composé de trois microservices :
 
 ### 2. Cloner le projet
 ```git clone https://github.com/Aicha2002954/Mini-Projet-SOA.git
-cd Mini-Projet-SOA```
+cd Mini-Projet-SOA
+```
+
 ### 3. Configurer les bases de données
 
 Créer les deux bases de données dans MySQL :

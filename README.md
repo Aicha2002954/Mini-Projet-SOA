@@ -98,26 +98,31 @@ faculte.filieres.v1
 
 **Remarque :** Garder le terminal Kafka ouvert pendant l'exécution des microservices.
 
-### 5. Lancer les microservices
+
+## 5. Lancer les microservices
 
 Ouvrir un terminal pour chaque service :
 
-###  Auth Service :
+**Auth Service (Port 9000) :**
+```bash
+cd auth-service
+mvnw.cmd spring-boot:run
+```
 
- `cd auth-service`
- `mvnw.cmd spring-boot:run`
+**Filière Service (Port 8081) :**
+```bash
+cd filiere-service
+mvnw.cmd spring-boot:run
+```
 
-### Filière Service :
+**Étudiant Service (Port 8082) :**
+```bash
+cd etudiant-service
+mvnw.cmd spring-boot:run
+```
 
-`cd filiere-service`
-`mvnw.cmd spring-boot:run`
+Attendre le démarrage complet des trois services avant de tester les API avec Postman.
 
-### Étudiant Service :
-
-`cd etudiant-service`
- `mvnw.cmd spring-boot:run`
-
-Attendre le démarrage complet de chaque service.
 
 ### 6. Tester les API
 

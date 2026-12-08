@@ -42,4 +42,20 @@ Le projet est composé de trois microservices :
 - Consommation des événements par le service Étudiant pour synchroniser les informations des filières.
 
 - Chaque service métier possède sa propre base de données MySQL.
+## Installation et exécution
 
+# 1. Prérequis
+
+- Java JDK 21
+
+- MySQL Server
+
+- Apache Kafka
+
+- Git
+
+- IntelliJ IDEA (recommandé)
+
+# 2. Cloner le projet
+"git clone https://github.com/Aicha2002954/Mini-Projet-SOA.git
+cd Mini-Projet-SOA"

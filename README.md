@@ -82,18 +82,18 @@ Ouvrir un terminal pour chaque service :
 
 ###  Auth Service :
 
-### cd auth-service
-### mvnw.cmd spring-boot:run
+ `cd auth-service
+ mvnw.cmd spring-boot:run`
 
 ### Filière Service :
 
-### cd filiere-service
-### mvnw.cmd spring-boot:run
+cd filiere-service
+mvnw.cmd spring-boot:run
 
 ### Étudiant Service :
 
-### cd etudiant-service
-### mvnw.cmd spring-boot:run '''
+cd etudiant-service
+ mvnw.cmd spring-boot:run '''
 
 Attendre le démarrage complet de chaque service.
 

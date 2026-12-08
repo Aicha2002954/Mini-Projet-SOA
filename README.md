@@ -9,3 +9,37 @@ Le projet est composé de trois microservices :
 - Filière Service (Port 8081) : gestion des filières et publication des événements Kafka.
 
 - Étudiant Service (Port 8082) : gestion des étudiants et consommation des événements Kafka
+## Technologies utilisées
+
+
+- Java 21
+
+- Spring Boot
+
+- Spring Security
+
+- JWT / RSA
+
+- Apache Kafka
+
+- MySQL
+
+- Maven
+
+- IntelliJ IDEA
+
+- Postman
+
+- Git / GitHub
+## Fonctionnement
+
+- Authentification avec JWT et signature RSA.
+
+- Protection des API selon les rôles ADMIN et USER.
+
+- Publication des événements CREATED, UPDATED et DELETED par le service Filière.
+
+- Consommation des événements par le service Étudiant pour synchroniser les informations des filières.
+
+- Chaque service métier possède sa propre base de données MySQL.
+

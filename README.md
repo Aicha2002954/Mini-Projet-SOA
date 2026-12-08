@@ -146,7 +146,9 @@ Commencer par l'authentification, récupérer un Access Token et l'utiliser comm
 ## Auteur
 
 Aicha Fraoua
+
 Master DevOps & Cloud Computing
+
 Faculté Polydisciplinaire de Larache
 Université Abdelmalek Essaâdi
 Année universitaire : 2026–2027

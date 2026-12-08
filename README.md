@@ -63,8 +63,8 @@ cd Mini-Projet-SOA"
 
 Créer les deux bases de données dans MySQL :
 
-CREATE DATABASE db_filieres;
-CREATE DATABASE db_etudiants;
+### CREATE DATABASE db_filieres;
+### CREATE DATABASE db_etudiants;
 
 Vérifier les paramètres de connexion dans les fichiers application.properties.
 
@@ -82,18 +82,18 @@ Ouvrir un terminal pour chaque service :
 
 ###  Auth Service :
 
-''' cd auth-service
-mvnw.cmd spring-boot:run'''
+### cd auth-service
+### mvnw.cmd spring-boot:run
 
 ### Filière Service :
 
-''' cd filiere-service
-mvnw.cmd spring-boot:run'''
+### cd filiere-service
+### mvnw.cmd spring-boot:run
 
 ### Étudiant Service :
 
-''' cd etudiant-service
-mvnw.cmd spring-boot:run '''
+### cd etudiant-service
+### mvnw.cmd spring-boot:run '''
 
 Attendre le démarrage complet de chaque service.
 
@@ -101,21 +101,11 @@ Attendre le démarrage complet de chaque service.
 
 Utiliser Postman pour tester les endpoints :
 
-/Service
-
-URL
-
-Auth Service
-
-http://localhost:9000
-
-Filière Service
-
-http://localhost:8081
-
-Étudiant Service
-
-http://localhost:8082
+| Microservice | Port | Rôle |
+|---|---|---|
+| Auth Service | 9000 | Authentification JWT |
+| Filière Service | 8081 | Gestion des filières |
+| Étudiant Service | 8082 | Gestion des étudiants |
 
 Commencer par l'authentification, récupérer un Access Token et l'utiliser comme Bearer Token pour accéder aux API protégées.
 ## Auteur
